@@ -1,72 +1,48 @@
 <template lang="pug">
-  .card
-    .card-body.p-0
-      table.table.table-sm.table-striped.mb-0
-        thead.thead-light
-          tr
-            th Aspect
-            th Day
-            th Remaining
-        tbody
-          tr
-            td Physical
-            td {{ values.physical | fullDate }}
-            td {{ remainingPhysical }}
-          tr
-            td Emotional
-            td {{ values.emotional | fullDate }}
-            td {{ remainingEmotional }}
-          tr
-            td Intellectual
-            td {{ values.intellectual | fullDate }}
-            td {{ remainingIntellectual }}
+.card
+  .card-body.p-0
+    table.table.table-sm.table-striped.mb-0
+      thead.table-light
+        tr
+          th Aspect
+          th Day
+          th Remaining
+      tbody
+        tr
+          td Physical
+          td {{ fullDate(values.physical) }}
+          td {{ remainingText(values.physical) }}
+        tr
+          td Emotional
+          td {{ fullDate(values.emotional) }}
+          td {{ remainingText(values.emotional) }}
+        tr
+          td Intellectual
+          td {{ fullDate(values.intellectual) }}
+          td {{ remainingText(values.intellectual) }}
 </template>
 
-<script>
+<script setup>
 import { format, differenceInCalendarDays } from "date-fns";
+
+defineProps({
+  values: {
+    type: Object,
+    required: true
+  }
+});
+
+function fullDate(date) {
+  return format(date, "EEE dd MMMM yyyy");
+}
 
 /**
  * Gets nice text depending on remaining days
- * @param {number} remaining
+ * @param {Date} date
  * @returns {string}
  */
-function getRemainingText(remaining) {
+function remainingText(date) {
+  const remaining = differenceInCalendarDays(date, new Date());
   return remaining > 0 ? `${remaining} days` : `${remaining} days (today)`;
 }
-
-export default {
-  props: {
-    values: {
-      type: Object,
-      required: true
-    }
-  },
-  filters: {
-    niceDate(date) {
-      return format(date, "EEE dd MM yy");
-    },
-    fullDate(date) {
-      return format(date, "EEE dd MMMM yyyy");
-    }
-  },
-  computed: {
-    remainingPhysical() {
-      const remaining = this.getRemaining(this.values.physical);
-      return getRemainingText(remaining);
-    },
-    remainingEmotional() {
-      const remaining = this.getRemaining(this.values.emotional);
-      return getRemainingText(remaining);
-    },
-    remainingIntellectual() {
-      const remaining = this.getRemaining(this.values.intellectual);
-      return getRemainingText(remaining);
-    }
-  },
-  methods: {
-    getRemaining(date) {
-      return differenceInCalendarDays(date, new Date());
-    }
-  }
-};
 </script>

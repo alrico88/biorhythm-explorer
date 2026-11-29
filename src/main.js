@@ -1,17 +1,14 @@
-import Vue from "vue";
+import { createApp } from "vue";
+import { createPinia } from "pinia";
+import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
 import App from "./App.vue";
-import store from "./store";
+import { migrateLegacyStorage } from "./stores/biorhythm";
 
 import "./assets/main.scss";
-import "vue2-datepicker/index.css";
 
-import VueHighcharts from "vue-highcharts";
+migrateLegacyStorage();
 
-Vue.use(VueHighcharts);
+const pinia = createPinia();
+pinia.use(piniaPluginPersistedstate);
 
-Vue.config.productionTip = false;
-
-new Vue({
-  store,
-  render: h => h(App)
-}).$mount("#app");
+createApp(App).use(pinia).mount("#app");

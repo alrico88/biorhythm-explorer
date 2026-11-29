@@ -5,8 +5,14 @@ $font-family-base: "Nunito", Helvetica, Arial, sans-serif;
 $card-border-radius: 4px;
 $card-bg: #fffffe;
 
-@import 'node_modules/bootstrap/scss/bootstrap.scss';
-@import 'node_modules/bootstrap-vue/src/index.scss';
+// Keep the Bootstrap 4 look on top of Bootstrap 5
+$primary: #007bff;
+$enable-rfs: false;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$table-bg: #fff;
+
+@import "bootstrap/scss/bootstrap";
 
 h1,
 h2,
@@ -27,11 +33,6 @@ table {
 
 .bg-purple {
   background-color: white;
-}
-
-.mx-datepicker {
-  width: 100% !important;
-  display: block;
 }
 
 .card {

@@ -1,18 +1,13 @@
 <template lang="pug">
-  .container-fluid.pt-2
-    .row.mb-3
-      .col
-        h1.mb-0 Biorhythm calculator
-    dates
+.container-fluid.pt-2
+  .row.mb-3
+    .col
+      h1.mb-0 Biorhythm calculator
+  dates
 </template>
 
-<script>
+<script setup>
 import Dates from "./Dates.vue";
-export default {
-  components: {
-    Dates
-  }
-};
 </script>
 
 <style scoped lang="scss">
