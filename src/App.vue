@@ -8,31 +8,23 @@
       .row
         .col
           .text-muted Made by #[a(href="https://alrico.es" target="_blank" rel="noopener") Alberto Rico]. Source code available at
-            a.ml-2(
+            a.ms-2(
               href="https://github.com/alrico88/biorhythm-explorer",
               target="_blank",
               rel="noopener"
-            ) #[b-icon-github] Github
+            ) #[bi-icon(name="github")] Github
 </template>
 
-<script>
-import Header from "./components/Header.vue";
+<script setup>
+import { onMounted } from "vue";
+import AppHeader from "./components/Header.vue";
 import BioData from "./components/Data.vue";
-import { mapActions } from "vuex";
-import { BIconGithub } from "bootstrap-vue";
+import BiIcon from "./components/BiIcon.vue";
+import { useBiorhythmStore } from "./stores/biorhythm";
 
-export default {
-  name: "App",
-  components: {
-    AppHeader: Header,
-    BioData,
-    BIconGithub
-  },
-  methods: {
-    ...mapActions(["startUp"])
-  },
-  mounted() {
-    this.startUp();
-  }
-};
+const store = useBiorhythmStore();
+
+onMounted(() => {
+  store.startUp();
+});
 </script>

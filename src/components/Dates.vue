@@ -1,50 +1,40 @@
 <template lang="pug">
-  .row
-    .col-md-6
-      form.form-row
-        .form-group.col-sm-6.mb-xs-2.mb-sm-0
-          .form-border
-            .content
-              label Date of birth
-              date-picker(valueType='format', v-model="DOB", :clearable="false", :editable="false")
-        .form-group.col-sm-6.mb-0
-          .form-border
-            .content
-              label Date to analyze
-              date-picker(valueType='format', v-model="DTA", :clearable="false", :editable="false")
+.row
+  .col-md-6
+    form.row.gx-2(@submit.prevent)
+      .col-sm-6.mb-3.mb-sm-0
+        .form-border
+          .content
+            label(for="date-of-birth") Date of birth
+            input#date-of-birth.form-control(type="date", v-model="DOB", required)
+      .col-sm-6.mb-0
+        .form-border
+          .content
+            label(for="date-to-analyze") Date to analyze
+            input#date-to-analyze.form-control(type="date", v-model="DTA", required)
 </template>
 
-<script>
-import DatePicker from "vue2-datepicker";
-import { mapState, mapMutations } from "vuex";
+<script setup>
+import { computed } from "vue";
+import { useBiorhythmStore } from "@/stores/biorhythm";
 
-export default {
-  components: {
-    DatePicker
-  },
-  computed: {
-    ...mapState(["dateOfBirth", "dateToAnalyze"]),
-    DOB: {
-      get() {
-        return this.dateOfBirth;
-      },
-      set(value) {
-        this.changeDOB(value);
-      }
-    },
-    DTA: {
-      get() {
-        return this.dateToAnalyze;
-      },
-      set(value) {
-        this.changeDTA(value);
-      }
-    }
-  },
-  methods: {
-    ...mapMutations(["changeDOB", "changeDTA"])
+const store = useBiorhythmStore();
+
+// Native date inputs emit "" when cleared; ignore that so a date is always set
+// (the old datepicker was not clearable).
+const DOB = computed({
+  get: () => store.dateOfBirth,
+  set: (value) => {
+    if (value) store.dateOfBirth = value;
   }
-};
+});
+
+const DTA = computed({
+  get: () => store.dateToAnalyze,
+  set: (value) => {
+    if (value) store.dateToAnalyze = value;
+  }
+});
 </script>
 
 <style lang="scss" scoped>
