@@ -5,23 +5,23 @@
       .col-sm-6.mb-3.mb-sm-0
         .form-border
           .content
-            label(for="date-of-birth") Date of birth
-            input#date-of-birth.form-control(type="date", v-model="DOB", required)
+            label Date of birth
+            date-picker(value-type="format", v-model:value="DOB", :clearable="false", :editable="false")
       .col-sm-6.mb-0
         .form-border
           .content
-            label(for="date-to-analyze") Date to analyze
-            input#date-to-analyze.form-control(type="date", v-model="DTA", required)
+            label Date to analyze
+            date-picker(value-type="format", v-model:value="DTA", :clearable="false", :editable="false")
 </template>
 
 <script setup>
 import { computed } from "vue";
+import DatePicker from "vue-datepicker-next";
 import { useBiorhythmStore } from "@/stores/biorhythm";
 
 const store = useBiorhythmStore();
 
-// Native date inputs emit "" when cleared; ignore that so a date is always set
-// (the old datepicker was not clearable).
+// The picker is not clearable, but ignore empty values so a date is always set.
 const DOB = computed({
   get: () => store.dateOfBirth,
   set: (value) => {
